@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "entrada": "/Users/ila/Documents/holinseek/data/exemplo/fago_sintetico.fasta",
+    "genomas": 1,
+    "ORFs preditas": 8,
+    "método de predição de genes": "orf-interno",
+    "método de topologia": "hidropatia de Kyte-Doolittle",
+    "nota mínima": 0.4,
+    "janela de sintenia": "6000 pb",
+    "critérios": "50–150 aa · 1–4 TMD · GRAVY > 0.4 · cauda ≥ +3",
+    "camada de prosa": "camada de prosa desligada — somente o relatório determinístico"
+  },
+  "candidates": [
+    {
+      "protein_id": "fago_sintetico_demo_orf0002",
+      "genome_id": "fago_sintetico_demo",
+      "score": 1.0,
+      "tier": "alta",
+      "features": {
+        "length": 63,
+        "gravy": 0.9317,
+        "n_tmd": 3,
+        "tm_fraction": 1.2381,
+        "max_tm_peak": 2.8053,
+        "tail_length": 7,
+        "tail_charge": 3,
+        "tail_charge_density": 0.4286,
+        "net_charge_ph7": 4.911,
+        "isoelectric_point": 11.72,
+        "aromaticity": 0.0476,
+        "has_start_met": true
+      },
+      "checks": [
+        {
+          "name": "comprimento",
+          "passed": true,
+          "observed": 63,
+          "expected": "50–150 aminoácidos",
+          "weight": 1.0,
+          "rationale": "Holinas estão entre as menores proteínas funcionais de um genoma viral. Um polipeptídeo muito maior raramente tem a arquitetura compacta de poro que o mecanismo exige."
+        },
+        {
+          "name": "domínios_transmembrana",
+          "passed": true,
+          "observed": 3,
+          "expected": "1–4 hélices",
+          "weight": 2.0,
+          "rationale": "O número de hélices separa as classes I, II e III de holina. Nenhuma hélice significa que a proteína não se insere na membrana; muitas indicam um transportador, não uma holina."
+        },
+        {
+          "name": "hidrofobicidade",
+          "passed": true,
+          "observed": 0.9317,
+          "expected": "GRAVY > 0.4",
+          "weight": 1.5,
+          "rationale": "A proteína precisa particionar no interior apolar da bicamada. GRAVY é a média de Kyte-Doolittle sobre toda a cadeia e mede exatamente essa afinidade."
+        },
+        {
+          "name": "carga_da_cauda",
+          "passed": true,
+          "observed": 3,
+          "expected": "q ≥ +3",
+          "weight": 1.5,
+          "rationale": "Regra do interior positivo: a cauda que fica no citoplasma concentra Lys e Arg. É um dos critérios mais discriminantes entre holinas e outras proteínas pequenas de membrana."
+        },
+        {
+          "name": "início_canônico",
+          "passed": true,
+          "observed": "M",
+          "expected": "metionina inicial",
+          "weight": 0.5,
+          "rationale": "Checagem de sanidade da predição de genes. A ausência costuma indicar uma ORF truncada, não uma proteína real."
+        },
+        {
+          "name": "endolisina_vizinha",
+          "passed": true,
+          "observed": "fago_sintetico_demo_orf0003 a 288 pb",
+          "expected": "hidrolase de parede celular no mesmo módulo",
+          "weight": 2.5,
+          "rationale": "O critério de maior peso. Holina e endolisina formam um módulo funcional e viajam juntas no genoma: uma sem a outra raramente faz sentido biológico."
+        },
+        {
+          "name": "fase_sobreposta",
+          "passed": true,
+          "observed": "sim",
+          "expected": "ORF embutida em fase deslocada (indício de antiholina)",
+          "weight": 0.5,
+          "rationale": "Muitos cassetes codificam a antiholina numa fase deslocada dentro do mesmo trecho. Quando aparece, reforça bastante a hipótese; quando falta, não a enfraquece."
+        }
+      ],
+      "cassette": {
+        "endolysin_nearby": true,
+        "endolysin_id": "fago_sintetico_demo_orf0003",
+        "endolysin_distance_bp": 288,
+        "endolysin_reason": "arranjo catalítico tipo muramidase",
+        "spanin_nearby": false,
+        "overlapping_orf": true,
+        "neighbours_examined": 7
+      },
+      "sequence": "MSNNEQLIAVGLIAGLFIAVGMLVALGSNTSGVGAILFALIVGAVLVGFIALGKKRKRRKQAE"
+    },
+    {
+      "protein_id": "fago_sintetico_demo_orf0003",
+      "genome_id": "fago_sintetico_demo",
+      "score": 0.8421,
+      "tier": "média",
+      "features": {
+        "length": 124,
+        "gravy": 0.65,
+        "n_tmd": 1,
+        "tm_fraction": 0.371,
+        "max_tm_peak": 4.4053,
+        "tail_length": 78,
+        "tail_charge": 1,
+        "tail_charge_density": 0.0128,
+        "net_charge_ph7": 1.827,
+        "isoelectric_point": 8.36,
+        "aromaticity": 0.0242,
+        "has_start_met": true
+      },
+      "checks": [
+        {
+          "name": "comprimento",
+          "passed": true,
+          "observed": 124,
+          "expected": "50–150 aminoácidos",
+          "weight": 1.0,
+          "rationale": "Holinas estão entre as menores proteínas funcionais de um genoma viral. Um polipeptídeo muito maior raramente tem a arquitetura compacta de poro que o mecanismo exige."
+        },
+        {
+          "name": "domínios_transmembrana",
+          "passed": true,
+          "observed": 1,
+          "expected": "1–4 hélices",
+          "weight": 2.0,
+          "rationale": "O número de hélices separa as classes I, II e III de holina. Nenhuma hélice significa que a proteína não se insere na membrana; muitas indicam um transportador, não uma holina."
+        },
+        {
+          "name": "hidrofobicidade",
+          "passed": true,
+          "observed": 0.65,
+          "expected": "GRAVY > 0.4",
+          "weight": 1.5,
+          "rationale": "A proteína precisa particionar no interior apolar da bicamada. GRAVY é a média de Kyte-Doolittle sobre toda a cadeia e mede exatamente essa afinidade."
+        },
+        {
+          "name": "carga_da_cauda",
+          "passed": false,
+          "observed": 1,
+          "expected": "q ≥ +3",
+          "weight": 1.5,
+          "rationale": "Regra do interior positivo: a cauda que fica no citoplasma concentra Lys e Arg. É um dos critérios mais discriminantes entre holinas e outras proteínas pequenas de membrana."
+        },
+        {
+          "name": "início_canônico",
+          "passed": true,
+          "observed": "M",
+          "expected": "metionina inicial",
+          "weight": 0.5,
+          "rationale": "Checagem de sanidade da predição de genes. A ausência costuma indicar uma ORF truncada, não uma proteína real."
+        },
+        {
+          "name": "endolisina_vizinha",
+          "passed": true,
+          "observed": "fago_sintetico_demo_orf0004 a 136 pb",
+          "expected": "hidrolase de parede celular no mesmo módulo",
+          "weight": 2.5,
+          "rationale": "O critério de maior peso. Holina e endolisina formam um módulo funcional e viajam juntas no genoma: uma sem a outra raramente faz sentido biológico."
+        },
+        {
+          "name": "fase_sobreposta",
+          "passed": true,
+          "observed": "sim",
+          "expected": "ORF embutida em fase deslocada (indício de antiholina)",
+          "weight": 0.5,
+          "rationale": "Muitos cassetes codificam a antiholina numa fase deslocada dentro do mesmo trecho. Quando aparece, reforça bastante a hipótese; quando falta, não a enfraquece."
+        }
+      ],
+      "cassette": {
+        "endolysin_nearby": true,
+        "endolysin_id": "fago_sintetico_demo_orf0004",
+        "endolysin_distance_bp": 136,
+        "endolysin_reason": "sítio de amidase/peptidase dependente de zinco",
+        "spanin_nearby": false,
+        "overlapping_orf": true,
+        "neighbours_examined": 7
+      },
+      "sequence": "MIIVIIVIIVIIVIIVIIVIIVIIVIIVIIVIIVIIVINGGERGRGCGEQRREQQKPEPAAAADQPALRCGAYPESVLQRDQKLQTASDPGFPAVQSGACVQKTSAFPGGTLRAETSVPGPERR"
+    }
+  ]
+}
